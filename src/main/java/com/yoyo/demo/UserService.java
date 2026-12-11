@@ -42,4 +42,24 @@ public class UserService {
     private User toUser(UserEntity e) {
         return new User(e.getId(), e.getName(), e.getAge());
     }
+
+    public User update(Long id, User user) {
+        UserEntity entity = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到使用者id：" + id));
+        if (!entity.getName().equals(user.name()) && userRepository.existsByName(user.name())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "名字已經存在");
+        }
+
+        entity.setName(user.name());
+        entity.setAge(user.age());
+        UserEntity saved = userRepository.save(entity);
+        return toUser(saved);
+    }
+
+    public void delete(Long id) {
+        if (!userRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到使用者 id：" + id);
+        }
+        userRepository.deleteById(id);
+    }
 }

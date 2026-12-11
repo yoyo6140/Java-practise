@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 
 @Tag(name = "使用者", description = "使用者的新增與查詢")
 @RestController
@@ -31,5 +32,18 @@ public class UserController {
     @GetMapping("/{name}")
     public User findByName(@PathVariable String name) {
         return userService.findByName(name);
+    }
+
+    @Operation(summary = "修改使用者")
+    @PutMapping("/{id}")
+    public User update(@PathVariable Long id, @Valid @RequestBody User user) {
+        return userService.update(id, user);
+    }
+
+    @Operation(summary = "刪除使用者")
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        userService.delete(id);
     }
 }
