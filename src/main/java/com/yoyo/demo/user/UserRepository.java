@@ -1,4 +1,4 @@
-package com.yoyo.demo;
+package com.yoyo.demo.user;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

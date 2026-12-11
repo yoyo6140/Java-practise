@@ -1,4 +1,4 @@
-package com.yoyo.demo;
+package com.yoyo.demo.common;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;

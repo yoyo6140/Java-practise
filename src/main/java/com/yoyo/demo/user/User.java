@@ -1,4 +1,4 @@
-package com.yoyo.demo;
+package com.yoyo.demo.user;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

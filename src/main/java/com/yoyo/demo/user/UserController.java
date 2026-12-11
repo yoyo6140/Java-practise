@@ -1,4 +1,4 @@
-package com.yoyo.demo;
+package com.yoyo.demo.user;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -28,8 +28,14 @@ public class UserController {
         return userService.create(user);
     }
 
+    @Operation(summary = "用 id 取得使用者")
+    @GetMapping("/{id}")
+    public User findById(@PathVariable Long id) {
+        return userService.findById(id);
+    }
+
     @Operation(summary = "用名字查詢使用者")
-    @GetMapping("/{name}")
+    @GetMapping("/search")
     public User findByName(@PathVariable String name) {
         return userService.findByName(name);
     }
@@ -45,5 +51,11 @@ public class UserController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         userService.delete(id);
+    }
+
+    @Operation(summary = "取得使用者總數")
+    @GetMapping("/count")
+    public long count() {
+        return userService.count();
     }
 }

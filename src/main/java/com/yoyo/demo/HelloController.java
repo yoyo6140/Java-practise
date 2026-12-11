@@ -1,6 +1,7 @@
 package com.yoyo.demo;
 
 import org.springframework.web.bind.annotation.*;
+import com.yoyo.demo.user.User;
 
 @RestController
 @RequestMapping("/api")
@@ -11,8 +12,8 @@ public class HelloController {
         return "Hello, " + name;
     }
 
-    @GetMapping("/user")
-    public  User user() {
+    @GetMapping("/com/yoyo/demo/user")
+    public User user() {
         return new User(null,"Yoyo", 33);
     }
 

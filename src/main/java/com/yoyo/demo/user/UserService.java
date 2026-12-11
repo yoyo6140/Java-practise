@@ -1,4 +1,4 @@
-package com.yoyo.demo;
+package com.yoyo.demo.user;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,6 +22,10 @@ public class UserService {
         return result;
     }
 
+    public long count() {
+        return  userRepository.count();
+    }
+
     public User create(User user) {
 
         if( userRepository.existsByName(user.name())  ){
@@ -38,6 +42,8 @@ public class UserService {
         }
         return toUser(e);
     }
+
+
 
     private User toUser(UserEntity e) {
         return new User(e.getId(), e.getName(), e.getAge());
@@ -61,5 +67,11 @@ public class UserService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到使用者 id：" + id);
         }
         userRepository.deleteById(id);
+    }
+
+    public User findById(Long id) {
+        UserEntity entity = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到使用者id：" + id));
+        return toUser(entity);
     }
 }
